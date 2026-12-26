@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Harshal Dawande — Engineering &amp; AI Product Portfolio</title>
+  <meta name="description" content="Precision Ledger portfolio showcasing 6 projects across AI Systems, Backend &amp; LLD, Relational Databases, and AI Product Strategy.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#project-ledger">Skip to project ledger</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Harshal Dawande portfolio home">
+        <span class="brand-mark" aria-hidden="true">HD</span>
+        <span class="brand-text">
+          <span class="brand-name">Harshal Dawande</span>
+          <span class="brand-sub">Engineering Ledger · 2026</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#project-ledger">Projects</a>
+        <a href="#standards">Standards</a>
+        <a class="nav-external" href="https://github.com/iHarshalDawande" target="_blank" rel="noopener noreferrer">
+          GitHub <span aria-hidden="true">&#8599;</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">
+              <span class="status-dot" aria-hidden="true"></span>
+              Software Engineering &amp; AI Product Engineering
+            </p>
+            <h1 id="hero-heading" class="hero-title">
+              Systems built for reliability, verified by design.
+            </h1>
+            <p class="hero-lead">
+              A curated index of six engineering and product-strategy artifacts spanning
+              guardrailed AI operations agents, concurrency-safe backend systems, BCNF
+              database architecture, and unit-economics-backed product discovery.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#project-ledger">Browse 06 Projects</a>
+              <a class="btn btn-secondary" href="https://github.com/iHarshalDawande/TrustDesk" target="_blank" rel="noopener noreferrer">
+                Flagship: TrustDesk <span aria-hidden="true">&#8599;</span>
+              </a>
+            </div>
+          </div>
+
+          <aside class="ledger-summary" aria-label="Portfolio summary metrics">
+            <div class="ledger-summary-header">
+              <span class="mono-label">Portfolio Snapshot</span>
+              <span class="mono-tag">INDEX · 00–05</span>
+            </div>
+            <dl id="hero-stats" class="stat-grid"></dl>
+            <div class="ledger-summary-foot">
+              <span class="mono-muted">Direct Links:</span>
+              <a href="../04-zepto-product-discovery/deck/index.html" class="text-link">Zepto Deck</a>
+              <span aria-hidden="true" class="sep">·</span>
+              <a href="../05-stripe-docs-ai-strategy/deck/index.html" class="text-link">Stripe Deck</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Engineering Standards Strip -->
+    <section id="standards" class="standards-section" aria-labelledby="standards-heading">
+      <div class="container">
+        <div class="section-bar">
+          <h2 id="standards-heading" class="section-eyebrow">Engineering Standards</h2>
+          <span class="mono-label">Cross-project verification principles</span>
+        </div>
+        <div id="standards-grid" class="standards-grid"></div>
+      </div>
+    </section>
+
+    <!-- Filterable Project Ledger -->
+    <section id="project-ledger" class="ledger-section" aria-labelledby="ledger-heading">
+      <div class="container">
+        <div class="ledger-header">
+          <div>
+            <p class="section-eyebrow">Project Index</p>
+            <h2 id="ledger-heading" class="section-title">Selected Work (00–05)</h2>
+          </div>
+          <p id="results-count" class="mono-label results-count" aria-live="polite">
+            Showing 06 of 06 entries
+          </p>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Filter projects by discipline" id="filter-bar"></div>
+
+        <div id="project-grid" class="project-grid" role="region" aria-label="Portfolio projects"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span class="brand-name">Harshal Dawande</span>
+        <span class="sep" aria-hidden="true">·</span>
+        <span class="footer-meta">Software Engineering &amp; AI Product Engineering</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/iHarshalDawande" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>
+        <a href="https://github.com/iHarshalDawande/TrustDesk" target="_blank" rel="noopener noreferrer">TrustDesk &#8599;</a>
+        <a href="../04-zepto-product-discovery/deck/index.html">Zepto Deck</a>
+        <a href="../05-stripe-docs-ai-strategy/deck/index.html">Stripe Deck</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Project Detail Drawer / Modal -->
+  <div id="modal-backdrop" class="modal-backdrop" hidden>
+    <div
+      id="project-modal"
+      class="modal-panel"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+      aria-describedby="modal-subtitle"
+      tabindex="-1"
+    >
+      <div class="modal-topbar">
+        <div class="modal-meta-row">
+          <span id="modal-code" class="mono-tag">00 · TD-OPS</span>
+          <span id="modal-category" class="category-pill">AI Systems</span>
+          <span id="modal-status" class="status-pill">Live on GitHub</span>
+        </div>
+        <button id="modal-close" class="icon-btn" type="button" aria-label="Close project details">
+          <span aria-hidden="true">&times;</span>
+          <span class="esc-hint">Esc</span>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <h2 id="modal-title" class="modal-title"></h2>
+        <p id="modal-subtitle" class="modal-subtitle"></p>
+
+        <dl id="modal-metrics" class="modal-metrics"></dl>
+
+        <div class="modal-section">
+          <h3 class="modal-heading">Problem Statement</h3>
+          <p id="modal-problem" class="modal-text"></p>
+        </div>
+
+        <div class="modal-section">
+          <h3 class="modal-heading">Architecture &amp; Key Highlights</h3>
+          <ul id="modal-arch" class="arch-list"></ul>
+        </div>
+
+        <div class="modal-section">
+          <h3 class="modal-heading">Tech Stack &amp; Artifacts</h3>
+          <div id="modal-stack" class="tag-list"></div>
+        </div>
+
+        <div class="modal-section">
+          <h3 class="modal-heading">Quick Start</h3>
+          <div class="code-box">
+            <code id="modal-command"></code>
+            <button id="copy-command" class="copy-btn" type="button" aria-label="Copy quick-start command">
+              Copy
+            </button>
+          </div>
+          <p id="modal-alt-command" class="alt-command"></p>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <div id="modal-links" class="modal-links"></div>
+        <div class="modal-nav-group">
+          <button id="modal-prev" class="btn btn-ghost" type="button" aria-label="Previous project">
+            &larr; Prev
+          </button>
+          <button id="modal-next" class="btn btn-ghost" type="button" aria-label="Next project">
+            Next &rarr;
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="data/projects.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
