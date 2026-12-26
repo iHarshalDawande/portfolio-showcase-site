@@ -91,8 +91,8 @@
       altCommand: "python scripts/demo_walkthrough.py",
       links: [
         { label: "GitHub Repository", href: "https://github.com/iHarshalDawande/TrustDesk", external: true, primary: true },
-        { label: "Local README", href: "../TrustDesk/README.md", external: false },
-        { label: "Demo Walkthrough", href: "../TrustDesk/DEMO_WALKTHROUGH.md", external: false },
+        { label: "README", href: "https://github.com/iHarshalDawande/TrustDesk/blob/main/README.md", external: true },
+        { label: "Demo Walkthrough", href: "https://github.com/iHarshalDawande/TrustDesk/blob/main/DEMO_WALKTHROUGH.md", external: true },
       ],
     },
     {
@@ -127,9 +127,9 @@
       quickStart: "docker compose up --build",
       altCommand: "mysql -u root -p < schema.sql",
       links: [
-        { label: "Local README", href: "../01-bookmyshow-sql-design/README.md", external: false, primary: true },
-        { label: "Schema SQL", href: "../01-bookmyshow-sql-design/schema.sql", external: false },
-        { label: "Design Notes", href: "../01-bookmyshow-sql-design/DESIGN.md", external: false },
+        { label: "GitHub Repository", href: "https://github.com/iHarshalDawande/bookmyshow-sql-design", external: true, primary: true },
+        { label: "Schema SQL", href: "https://github.com/iHarshalDawande/bookmyshow-sql-design/blob/main/schema.sql", external: true },
+        { label: "Design Notes", href: "https://github.com/iHarshalDawande/bookmyshow-sql-design/blob/main/DESIGN.md", external: true },
       ],
     },
     {
@@ -164,8 +164,8 @@
       quickStart: "npm test",
       altCommand: "npx tsc --noEmit",
       links: [
-        { label: "Local README", href: "../02-smart-parking-lld/README.md", external: false, primary: true },
-        { label: "Project Folder", href: "../02-smart-parking-lld/", external: false },
+        { label: "GitHub Repository", href: "https://github.com/iHarshalDawande/smart-parking-lld", external: true, primary: true },
+        { label: "README", href: "https://github.com/iHarshalDawande/smart-parking-lld/blob/main/README.md", external: true },
       ],
     },
     {
@@ -200,9 +200,9 @@
       quickStart: "npm test",
       altCommand: "docker compose up --build",
       links: [
-        { label: "Local README", href: "../03-taskmaster-backend/README.md", external: false, primary: true },
-        { label: "OpenAPI Spec", href: "../03-taskmaster-backend/openapi.json", external: false },
-        { label: "Prisma Schema", href: "../03-taskmaster-backend/prisma/schema.prisma", external: false },
+        { label: "GitHub Repository", href: "https://github.com/iHarshalDawande/taskmaster-backend", external: true, primary: true },
+        { label: "OpenAPI Spec", href: "https://github.com/iHarshalDawande/taskmaster-backend/blob/main/openapi.json", external: true },
+        { label: "Prisma Schema", href: "https://github.com/iHarshalDawande/taskmaster-backend/blob/main/prisma/schema.prisma", external: true },
       ],
     },
     {
@@ -235,12 +235,12 @@
         { label: "Assumptions", value: "Transparent" },
       ],
       quickStart: "python -m http.server 8080",
-      altCommand: "Open ../04-zepto-product-discovery/deck/index.html",
+      altCommand: "Open deck/index.html in zepto-product-discovery",
       links: [
-        { label: "Open Interactive Deck", href: "../04-zepto-product-discovery/deck/index.html", external: false, primary: true },
-        { label: "Local README", href: "../04-zepto-product-discovery/README.md", external: false },
-        { label: "Unit Economics", href: "../04-zepto-product-discovery/docs/04-unit-economics.md", external: false },
-        { label: "Loom Script", href: "../04-zepto-product-discovery/loom-script.md", external: false },
+        { label: "Interactive Deck", href: "https://github.com/iHarshalDawande/zepto-product-discovery/blob/main/deck/index.html", external: true, primary: true },
+        { label: "GitHub Repository", href: "https://github.com/iHarshalDawande/zepto-product-discovery", external: true },
+        { label: "Unit Economics", href: "https://github.com/iHarshalDawande/zepto-product-discovery/blob/main/docs/04-unit-economics.md", external: true },
+        { label: "Loom Script", href: "https://github.com/iHarshalDawande/zepto-product-discovery/blob/main/loom-script.md", external: true },
       ],
     },
     {
@@ -273,12 +273,12 @@
         { label: "Deck Format", value: "Standalone" },
       ],
       quickStart: "python scripts/cost_model.py",
-      altCommand: "Open ../05-stripe-docs-ai-strategy/deck/index.html",
+      altCommand: "Open deck/index.html in stripe-docs-ai-strategy",
       links: [
-        { label: "Open Interactive Deck", href: "../05-stripe-docs-ai-strategy/deck/index.html", external: false, primary: true },
-        { label: "Local README", href: "../05-stripe-docs-ai-strategy/README.md", external: false },
-        { label: "RAG Architecture", href: "../05-stripe-docs-ai-strategy/docs/02-rag-architecture.md", external: false },
-        { label: "Cost Model Doc", href: "../05-stripe-docs-ai-strategy/docs/04-unit-economics.md", external: false },
+        { label: "Interactive Deck", href: "https://github.com/iHarshalDawande/stripe-docs-ai-strategy/blob/main/deck/index.html", external: true, primary: true },
+        { label: "GitHub Repository", href: "https://github.com/iHarshalDawande/stripe-docs-ai-strategy", external: true },
+        { label: "RAG Architecture", href: "https://github.com/iHarshalDawande/stripe-docs-ai-strategy/blob/main/docs/02-rag-architecture.md", external: true },
+        { label: "Cost Model Doc", href: "https://github.com/iHarshalDawande/stripe-docs-ai-strategy/blob/main/docs/04-unit-economics.md", external: true },
       ],
     },
   ];

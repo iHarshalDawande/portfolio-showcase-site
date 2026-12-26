@@ -47,12 +47,12 @@ flowchart LR
 
 | Index | Code | Project | Discipline | Diagram in Dossier | Link |
 | :---: | :---: | :--- | :--- | :--- | :--- |
-| `00` | `TD-OPS` | **TrustDesk** — AI Support Operations Agent | AI Systems | Guardrail & Approval Pipeline | [GitHub](https://github.com/iHarshalDawande/TrustDesk) · `../TrustDesk` |
-| `01` | `DB-BMS` | **BookMyShow SQL Design** — BCNF MySQL 8.0 Schema | Databases | BCNF Schema & Covering Index | `../01-bookmyshow-sql-design` |
-| `02` | `LLD-PK` | **Smart Parking Lot LLD** — Concurrency-Safe Design | Backend & LLD | Two-Phase Lock & Rollback Flow | `../02-smart-parking-lld` |
-| `03` | `API-TM` | **TaskMaster Backend API** — REST + WebSocket Service | Backend & LLD | HTTP + WebSocket + AI Architecture | `../03-taskmaster-backend` |
-| `04` | `PM-ZEP` | **Zepto On-Demand Printing** — 0-to-1 Discovery | Product Strategy | Dark-Store Print Pod Flow | `../04-zepto-product-discovery/deck/index.html` |
-| `05` | `AI-STR` | **Stripe Docs AI Strategy** — RAG & Unit Economics | Product Strategy | Hybrid RAG & Model Router Flow | `../05-stripe-docs-ai-strategy/deck/index.html` |
+| `00` | `TD-OPS` | **TrustDesk** — AI Support Operations Agent | AI Systems | Guardrail & Approval Pipeline | [GitHub](https://github.com/iHarshalDawande/TrustDesk) |
+| `01` | `DB-BMS` | **BookMyShow SQL Design** — BCNF MySQL 8.0 Schema | Databases | BCNF Schema & Covering Index | [GitHub](https://github.com/iHarshalDawande/bookmyshow-sql-design) |
+| `02` | `LLD-PK` | **Smart Parking Lot LLD** — Concurrency-Safe Design | Backend & LLD | Two-Phase Lock & Rollback Flow | [GitHub](https://github.com/iHarshalDawande/smart-parking-lld) |
+| `03` | `API-TM` | **TaskMaster Backend API** — REST + WebSocket Service | Backend & LLD | HTTP + WebSocket + AI Architecture | [GitHub](https://github.com/iHarshalDawande/taskmaster-backend) |
+| `04` | `PM-ZEP` | **Zepto On-Demand Printing** — 0-to-1 Discovery | Product Strategy | Dark-Store Print Pod Flow | [GitHub](https://github.com/iHarshalDawande/zepto-product-discovery) |
+| `05` | `AI-STR` | **Stripe Docs AI Strategy** — RAG & Unit Economics | Product Strategy | Hybrid RAG & Model Router Flow | [GitHub](https://github.com/iHarshalDawande/stripe-docs-ai-strategy) |
 
 ---
 
@@ -70,14 +70,13 @@ flowchart LR
 
 ## Local Preview
 
-Serve from the parent `portfolio/` directory so sibling relative links and interactive HTML decks resolve seamlessly:
+Serve directly from this directory:
 
 ```bash
-cd ..
 python -m http.server 8080
 ```
 
-Open [http://localhost:8080/06-portfolio-showcase-site/](http://localhost:8080/06-portfolio-showcase-site/).
+Open [http://localhost:8080/](http://localhost:8080/).
 
 ---
 
