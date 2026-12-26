@@ -927,6 +927,76 @@ button {
   overflow: hidden;
 }
 
+/* Inline SVG Architecture Diagram Frame */
+.diagram-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.diagram-header .modal-heading {
+  margin-bottom: 0;
+}
+
+.diagram-frame {
+  background: #faf9f6;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.diagram-frame svg {
+  display: block;
+  width: 100%;
+  min-width: 520px;
+  height: auto;
+}
+
+.diagram-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-hairline);
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  color: var(--ink-muted);
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  border: 1px solid transparent;
+}
+
+.legend-swatch.swatch-core {
+  background: #ffffff;
+  border-color: #c9c6bb;
+}
+
+.legend-swatch.swatch-gate {
+  background: #e6f4f2;
+  border-color: #0f766e;
+}
+
+.legend-swatch.swatch-risk {
+  background: #fdf3e7;
+  border-color: #b45309;
+}
+
 .modal-section {
   margin-bottom: 22px;
 }
@@ -1127,5 +1197,83 @@ button {
 
   .modal-nav-group {
     justify-content: space-between;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .project-card,
+  .btn,
+  .filter-tab,
+  .inspect-btn {
+    transition: none;
+  }
+
+  .modal-panel {
+    animation: none;
+  }
+
+  .project-card:hover {
+    transform: none;
+  }
+}
+
+/* Print stylesheet — crisp daylight ledger export */
+@media print {
+  @page {
+    margin: 14mm;
+  }
+
+  body {
+    background: #ffffff;
+    color: #18181b;
+  }
+
+  .site-header,
+  .filter-bar,
+  .hero-actions,
+  .inspect-btn,
+  .modal-backdrop,
+  .skip-link {
+    display: none !important;
+  }
+
+  .hero {
+    padding: 0 0 16px;
+  }
+
+  .standards-section {
+    background: #ffffff;
+    padding: 16px 0;
+  }
+
+  .standards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .ledger-section {
+    padding: 16px 0 0;
+  }
+
+  .project-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .project-card {
+    break-inside: avoid;
+    box-shadow: none;
+    border-color: #c9c6bb;
+    padding: 14px;
+  }
+
+  .site-footer {
+    background: #ffffff;
+    margin-top: 16px;
+    padding: 12px 0 0;
   }
 }

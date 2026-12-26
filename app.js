@@ -1,4 +1,4 @@
-/* Precision Ledger Portfolio — interactive filter index & accessible modal */
+/* Precision Ledger Portfolio — interactive filter index, inline SVG diagrams & modal */
 (function () {
   "use strict";
 
@@ -6,6 +6,153 @@
   const categories = window.PORTFOLIO_CATEGORIES || [];
   const standards = window.ENGINEERING_STANDARDS || [];
   const projects = window.PORTFOLIO_PROJECTS || [];
+
+  const SVG_NS = "http://www.w3.org/2000/svg";
+
+  /* Structured inline SVG specs for each project — zero external assets */
+  const DIAGRAMS = {
+    trustdesk: {
+      caption: "Guardrail & Approval Pipeline",
+      title: "TrustDesk guardrail and human approval pipeline",
+      width: 580,
+      height: 178,
+      nodes: [
+        { x: 10, y: 24, w: 92, h: 48, title: "Ticket + KB", sub: "Untrusted input", tone: "core" },
+        { x: 124, y: 24, w: 104, h: 48, title: "Hybrid Search", sub: "FTS5 + TF-IDF", tone: "core" },
+        { x: 250, y: 24, w: 106, h: 48, title: "Guardrails", sub: "Inject / Quarantine", tone: "risk" },
+        { x: 378, y: 24, w: 92, h: 48, title: "ModelAdapter", sub: "Policy Draft", tone: "core" },
+        { x: 492, y: 24, w: 78, h: 48, title: "Cited Reply", sub: "Low risk", tone: "gate" },
+        { x: 250, y: 108, w: 126, h: 48, title: "Approval Gate", sub: "403 / 409 / 422", tone: "gate" },
+        { x: 404, y: 108, w: 166, h: 48, title: "Tool + SQLite WAL", sub: "Idempotent + Trace", tone: "core" },
+      ],
+      edges: [
+        { d: "M102 48 L124 48" },
+        { d: "M228 48 L250 48" },
+        { d: "M356 48 L378 48" },
+        { d: "M470 48 L492 48" },
+        { d: "M424 72 L424 90 L313 90 L313 108", accent: true },
+        { d: "M376 132 L404 132", accent: true },
+      ],
+    },
+    "bookmyshow-sql": {
+      caption: "BCNF Schema & Covering Index",
+      title: "BookMyShow BCNF relational schema flow",
+      width: 580,
+      height: 178,
+      nodes: [
+        { x: 10, y: 20, w: 80, h: 44, title: "CITY", sub: "PK city_id", tone: "core" },
+        { x: 112, y: 20, w: 94, h: 44, title: "THEATRE", sub: "FK city_id", tone: "core" },
+        { x: 228, y: 20, w: 94, h: 44, title: "SCREEN", sub: "FK theatre_id", tone: "core" },
+        { x: 344, y: 20, w: 108, h: 44, title: "SEAT_LAYOUT", sub: "Template seats", tone: "core" },
+        { x: 10, y: 104, w: 86, h: 44, title: "MOVIE", sub: "PK movie_id", tone: "core" },
+        { x: 118, y: 104, w: 108, h: 44, title: "LANG_FORMAT", sub: "2D / IMAX / 3D", tone: "core" },
+        { x: 248, y: 104, w: 114, h: 44, title: "MOVIE_SHOW", sub: "Covering idx", tone: "gate" },
+        { x: 384, y: 104, w: 98, h: 44, title: "SHOW_SEAT", sub: "Live inventory", tone: "gate" },
+        { x: 500, y: 62, w: 72, h: 86, title: "BOOKING", sub: "Customer\nref UK", tone: "risk" },
+      ],
+      edges: [
+        { d: "M90 42 L112 42" },
+        { d: "M206 42 L228 42" },
+        { d: "M322 42 L344 42" },
+        { d: "M96 126 L118 126" },
+        { d: "M226 126 L248 126" },
+        { d: "M275 64 L275 104" },
+        { d: "M362 126 L384 126", accent: true },
+        { d: "M433 64 L433 104" },
+        { d: "M482 126 L500 126", accent: true },
+      ],
+    },
+    "smart-parking-lld": {
+      caption: "Two-Phase Lock & Rollback Flow",
+      title: "Smart Parking Lot two-phase reservation and payment rollback flow",
+      width: 580,
+      height: 178,
+      nodes: [
+        { x: 10, y: 24, w: 96, h: 48, title: "50+ Entries", sub: "Burst arrival", tone: "risk" },
+        { x: 128, y: 24, w: 114, h: 48, title: "KeyedLockMgr", sub: "FIFO AsyncMutex", tone: "gate" },
+        { x: 264, y: 24, w: 110, h: 48, title: "Alloc Strategy", sub: "Nearest / Floor", tone: "core" },
+        { x: 396, y: 24, w: 106, h: 48, title: "Atomic Reserve", sub: "0 double-books", tone: "gate" },
+        { x: 520, y: 24, w: 52, h: 48, title: "Ticket", sub: "Active", tone: "core" },
+        { x: 168, y: 110, w: 122, h: 48, title: "FeeCalculator", sub: "Tiered + Peak", tone: "core" },
+        { x: 314, y: 110, w: 120, h: 48, title: "PaymentProc", sub: "Idempotent", tone: "gate" },
+        { x: 456, y: 110, w: 116, h: 48, title: "Rollback / Free", sub: "Spot reused", tone: "risk" },
+      ],
+      edges: [
+        { d: "M106 48 L128 48" },
+        { d: "M242 48 L264 48" },
+        { d: "M374 48 L396 48" },
+        { d: "M502 48 L520 48" },
+        { d: "M546 72 L546 92 L229 92 L229 110" },
+        { d: "M290 134 L314 134", accent: true },
+        { d: "M434 134 L456 134", accent: true },
+      ],
+    },
+    "taskmaster-backend": {
+      caption: "HTTP + WebSocket + AI Architecture",
+      title: "TaskMaster backend architecture with JWT RBAC, repository adapter, AI breakdown, and WebSocket hub",
+      width: 580,
+      height: 178,
+      nodes: [
+        { x: 10, y: 24, w: 96, h: 48, title: "REST + WS", sub: "Client / OpenAPI", tone: "core" },
+        { x: 128, y: 24, w: 108, h: 48, title: "JWT + RBAC", sub: "403 role guard", tone: "gate" },
+        { x: 258, y: 24, w: 104, h: 48, title: "API Routes", sub: "Tasks / Teams", tone: "core" },
+        { x: 384, y: 24, w: 188, h: 48, title: "Repository Adapter", sub: "Memory / Prisma Postgres", tone: "core" },
+        { x: 204, y: 108, w: 158, h: 48, title: "AI Task Generator", sub: "Offline / LLM env hook", tone: "risk" },
+        { x: 384, y: 108, w: 188, h: 48, title: "RFC 6455 WS Hub", sub: "Live task broadcasts", tone: "gate" },
+      ],
+      edges: [
+        { d: "M106 48 L128 48" },
+        { d: "M236 48 L258 48" },
+        { d: "M362 48 L384 48" },
+        { d: "M310 72 L310 108", accent: true },
+        { d: "M478 72 L478 108", accent: true },
+        { d: "M362 132 L384 132" },
+      ],
+    },
+    "zepto-discovery": {
+      caption: "Dark-Store Print Pod Flow",
+      title: "Zepto on-demand printing dark-store fulfillment and privacy flow",
+      width: 580,
+      height: 170,
+      nodes: [
+        { x: 10, y: 50, w: 86, h: 52, title: "Upload", sub: "PDF / Photo", tone: "core" },
+        { x: 116, y: 50, w: 96, h: 52, title: "Vault", sub: "Encrypted temp", tone: "risk" },
+        { x: 232, y: 50, w: 96, h: 52, title: "Print Pod", sub: "Dark store", tone: "gate" },
+        { x: 348, y: 50, w: 104, h: 52, title: "QC + Purge", sub: "Auto-delete", tone: "risk" },
+        { x: 472, y: 50, w: 98, h: 52, title: "10-Min Drop", sub: "Rider batching", tone: "gate" },
+      ],
+      edges: [
+        { d: "M96 76 L116 76" },
+        { d: "M212 76 L232 76" },
+        { d: "M328 76 L348 76", accent: true },
+        { d: "M452 76 L472 76", accent: true },
+      ],
+      footerNote: "Target: 10 orders/day break-even · ~80-day pod payback (illustrative estimates)",
+    },
+    "stripe-docs-ai": {
+      caption: "Hybrid RAG & Model Router Flow",
+      title: "Stripe developer documentation hybrid RAG, router, and citation verifier pipeline",
+      width: 580,
+      height: 178,
+      nodes: [
+        { x: 10, y: 24, w: 84, h: 48, title: "Dev Query", sub: "SDK / API v*", tone: "core" },
+        { x: 114, y: 24, w: 98, h: 48, title: "Safety Gate", sub: "PII + Inject", tone: "risk" },
+        { x: 232, y: 24, w: 98, h: 48, title: "Sem. Cache", sub: "Hit bypass", tone: "core" },
+        { x: 350, y: 24, w: 110, h: 48, title: "Hybrid RAG", sub: "BM25 + Vector", tone: "gate" },
+        { x: 480, y: 24, w: 92, h: 48, title: "Router", sub: "Small / Large", tone: "core" },
+        { x: 274, y: 108, w: 138, h: 48, title: "Citation Verifier", sub: "OpenAPI / NLI check", tone: "gate" },
+        { x: 434, y: 108, w: 138, h: 48, title: "Cited / Abstain", sub: "Zero guessing", tone: "risk" },
+      ],
+      edges: [
+        { d: "M94 48 L114 48" },
+        { d: "M212 48 L232 48" },
+        { d: "M330 48 L350 48" },
+        { d: "M460 48 L480 48" },
+        { d: "M526 72 L526 90 L343 90 L343 108", accent: true },
+        { d: "M412 132 L434 132", accent: true },
+      ],
+    },
+  };
 
   let activeCategory = "all";
   let activeProjectIndex = -1;
@@ -26,6 +173,8 @@
     modalTitle: document.getElementById("modal-title"),
     modalSubtitle: document.getElementById("modal-subtitle"),
     modalMetrics: document.getElementById("modal-metrics"),
+    modalDiagram: document.getElementById("modal-diagram"),
+    modalDiagramCaption: document.getElementById("modal-diagram-caption"),
     modalProblem: document.getElementById("modal-problem"),
     modalArch: document.getElementById("modal-arch"),
     modalStack: document.getElementById("modal-stack"),
@@ -42,6 +191,194 @@
     if (className) node.className = className;
     if (typeof text === "string") node.textContent = text;
     return node;
+  }
+
+  function svgEl(tag, attrs, text) {
+    const node = document.createElementNS(SVG_NS, tag);
+    if (attrs) {
+      Object.keys(attrs).forEach((k) => {
+        node.setAttribute(k, String(attrs[k]));
+      });
+    }
+    if (typeof text === "string") node.textContent = text;
+    return node;
+  }
+
+  function renderArchitectureDiagram(projectId) {
+    if (!dom.modalDiagram) return;
+    dom.modalDiagram.textContent = "";
+    const spec = DIAGRAMS[projectId];
+    if (!spec) {
+      if (dom.modalDiagramCaption) dom.modalDiagramCaption.textContent = "";
+      return;
+    }
+
+    if (dom.modalDiagramCaption) {
+      dom.modalDiagramCaption.textContent = spec.caption;
+    }
+
+    const svg = svgEl("svg", {
+      viewBox: "0 0 " + spec.width + " " + spec.height,
+      role: "img",
+      "aria-label": spec.title,
+    });
+
+    svg.appendChild(svgEl("title", null, spec.title));
+
+    const defs = svgEl("defs");
+    const makeMarker = (id, color) => {
+      const marker = svgEl("marker", {
+        id: id,
+        markerWidth: 7,
+        markerHeight: 7,
+        refX: 6,
+        refY: 3.5,
+        orient: "auto",
+      });
+      marker.appendChild(svgEl("path", { d: "M0,0 L7,3.5 L0,7 Z", fill: color }));
+      return marker;
+    };
+    defs.appendChild(makeMarker("arrow-slate", "#71717a"));
+    defs.appendChild(makeMarker("arrow-emerald", "#0f766e"));
+    svg.appendChild(defs);
+
+    // Subtle ledger grid lines for visual craft
+    for (let gy = 24; gy < spec.height; gy += 36) {
+      svg.appendChild(
+        svgEl("line", {
+          x1: 0,
+          y1: gy,
+          x2: spec.width,
+          y2: gy,
+          stroke: "#efeee9",
+          "stroke-width": 1,
+        })
+      );
+    }
+
+    // Edges first so nodes sit cleanly on top
+    spec.edges.forEach((edge) => {
+      const isAccent = Boolean(edge.accent);
+      svg.appendChild(
+        svgEl("path", {
+          d: edge.d,
+          fill: "none",
+          stroke: isAccent ? "#0f766e" : "#71717a",
+          "stroke-width": isAccent ? 1.6 : 1.3,
+          "marker-end": isAccent ? "url(#arrow-emerald)" : "url(#arrow-slate)",
+        })
+      );
+    });
+
+    const tonePalette = {
+      core: { fill: "#ffffff", stroke: "#c9c6bb", title: "#18181b", sub: "#52525b" },
+      gate: { fill: "#e6f4f2", stroke: "#0f766e", title: "#0f766e", sub: "#115e59" },
+      risk: { fill: "#fdf3e7", stroke: "#b45309", title: "#92400e", sub: "#78350f" },
+    };
+
+    spec.nodes.forEach((node) => {
+      const pal = tonePalette[node.tone] || tonePalette.core;
+      const g = svgEl("g");
+      g.appendChild(
+        svgEl("rect", {
+          x: node.x,
+          y: node.y,
+          width: node.w,
+          height: node.h,
+          rx: 4,
+          ry: 4,
+          fill: pal.fill,
+          stroke: pal.stroke,
+          "stroke-width": 1.25,
+        })
+      );
+
+      const cx = node.x + node.w / 2;
+      const hasMultilineSub = node.sub && node.sub.indexOf("\n") !== -1;
+
+      g.appendChild(
+        svgEl(
+          "text",
+          {
+            x: cx,
+            y: hasMultilineSub ? node.y + 24 : node.y + node.h / 2 - 4,
+            "text-anchor": "middle",
+            "font-family": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+            "font-size": 10.2,
+            "font-weight": 700,
+            fill: pal.title,
+          },
+          node.title
+        )
+      );
+
+      if (hasMultilineSub) {
+        node.sub.split("\n").forEach((line, idx) => {
+          g.appendChild(
+            svgEl(
+              "text",
+              {
+                x: cx,
+                y: node.y + 44 + idx * 14,
+                "text-anchor": "middle",
+                "font-family": "-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+                "font-size": 8.9,
+                fill: pal.sub,
+              },
+              line
+            )
+          );
+        });
+      } else if (node.sub) {
+        g.appendChild(
+          svgEl(
+            "text",
+            {
+              x: cx,
+              y: node.y + node.h / 2 + 11,
+              "text-anchor": "middle",
+              "font-family": "-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+              "font-size": 8.9,
+              fill: pal.sub,
+            },
+            node.sub
+          )
+        );
+      }
+
+      svg.appendChild(g);
+    });
+
+    if (spec.footerNote) {
+      svg.appendChild(
+        svgEl(
+          "text",
+          {
+            x: spec.width / 2,
+            y: spec.height - 16,
+            "text-anchor": "middle",
+            "font-family": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+            "font-size": 8.8,
+            fill: "#52525b",
+          },
+          spec.footerNote
+        )
+      );
+    }
+
+    dom.modalDiagram.appendChild(svg);
+
+    const legend = el("div", "diagram-legend");
+    const addLegendItem = (cls, label) => {
+      const item = el("span", "legend-item");
+      item.appendChild(el("span", "legend-swatch " + cls));
+      item.appendChild(document.createTextNode(label));
+      legend.appendChild(item);
+    };
+    addLegendItem("swatch-core", "Core Service / Table");
+    addLegendItem("swatch-gate", "Verified Gate / Index");
+    addLegendItem("swatch-risk", "Security / Rollback / Constraint");
+    dom.modalDiagram.appendChild(legend);
   }
 
   function getFilteredProjects() {
@@ -121,7 +458,6 @@
     filtered.forEach((project) => {
       const card = el("article", "project-card");
 
-      // Header row
       const header = el("div", "card-header");
       const idGroup = el("div", "card-id-group");
       idGroup.appendChild(el("span", "mono-tag", project.index + " · " + project.code));
@@ -132,12 +468,10 @@
       header.appendChild(el("span", "status-pill " + toneClass, project.status));
       card.appendChild(header);
 
-      // Title + subtitle + summary
       card.appendChild(el("h3", "card-title", project.title));
       card.appendChild(el("p", "card-subtitle", project.subtitle));
       card.appendChild(el("p", "card-summary", project.summary));
 
-      // Key metrics
       const metricsList = el("dl", "card-metrics");
       project.metrics.forEach((m) => {
         const cell = el("div", "metric-cell");
@@ -147,7 +481,6 @@
       });
       card.appendChild(metricsList);
 
-      // Tech stack tags (show top 4 on card)
       const tags = el("div", "tag-list");
       project.stack.slice(0, 4).forEach((item) => {
         tags.appendChild(el("span", "tech-tag", item));
@@ -157,7 +490,6 @@
       }
       card.appendChild(tags);
 
-      // Footer
       const footer = el("div", "card-footer");
       const quickLinks = el("div", "card-quick-links");
       const primaryLink = project.links.find((l) => l.primary) || project.links[0];
@@ -195,7 +527,6 @@
     dom.modalSubtitle.textContent = project.subtitle;
     dom.modalProblem.textContent = project.problem;
 
-    // Metrics
     dom.modalMetrics.textContent = "";
     project.metrics.forEach((m) => {
       const cell = el("div", "metric-cell");
@@ -204,26 +535,24 @@
       dom.modalMetrics.appendChild(cell);
     });
 
-    // Architecture list
+    renderArchitectureDiagram(project.id);
+
     dom.modalArch.textContent = "";
     project.architecture.forEach((item) => {
       dom.modalArch.appendChild(el("li", "", item));
     });
 
-    // Stack tags
     dom.modalStack.textContent = "";
     project.stack.forEach((item) => {
       dom.modalStack.appendChild(el("span", "tech-tag", item));
     });
 
-    // Commands
     dom.modalCommand.textContent = project.quickStart;
     dom.copyCommandBtn.textContent = "Copy";
     dom.modalAltCommand.textContent = project.altCommand
       ? "Alternative: " + project.altCommand
       : "";
 
-    // Links
     dom.modalLinks.textContent = "";
     project.links.forEach((lnk) => {
       const cls = lnk.primary ? "btn btn-emerald" : "btn btn-secondary";

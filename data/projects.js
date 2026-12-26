@@ -11,10 +11,10 @@
     githubProfile: "https://github.com/iHarshalDawande",
     availability: "Open to SWE, Backend & AI Product Engineering roles",
     stats: [
-      { label: "Flagship Projects", value: "06" },
-      { label: "Disciplines", value: "04" },
+      { label: "Repositories", value: "06" },
+      { label: "Tests & Evals", value: "29" },
       { label: "Interactive Decks", value: "02" },
-      { label: "Zero-Dep Demos", value: "100%" },
+      { label: "External Deps", value: "00" },
     ],
   };
 
