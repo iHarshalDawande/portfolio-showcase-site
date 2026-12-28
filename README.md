@@ -1,10 +1,14 @@
 # Harshal Dawande — Portfolio Showcase Site
 
-![HTML5](https://img.shields.io/badge/HTML5-Semantic-18181b?style=flat-square)
-![CSS3](https://img.shields.io/badge/CSS3-Precision%20Ledger-0f766e?style=flat-square)
+[![CI](https://github.com/iHarshalDawande/portfolio-showcase-site/actions/workflows/ci.yml/badge.svg)](https://github.com/iHarshalDawande/portfolio-showcase-site/actions/workflows/ci.yml)
+![License: MIT](https://img.shields.io/badge/License-MIT-117A4B?style=flat-square)
+![Last Commit](https://img.shields.io/github/last-commit/iHarshalDawande/portfolio-showcase-site?style=flat-square&color=1858D6)
 ![JavaScript](https://img.shields.io/badge/JS-Zero%20External%20Deps-b45309?style=flat-square)
 ![Projects](https://img.shields.io/badge/Portfolio-06%20Repositories-0f766e?style=flat-square)
-![Print Ready](https://img.shields.io/badge/Export-Responsive%20%2B%20Print-52525b?style=flat-square)
+
+> **In Plain English:** A fast, single-page front door that lets anyone browse all six of my engineering and AI product projects — with interactive diagrams, filters, and direct GitHub links.
+
+> **Why I Built This & Trade-offs (Hiring Managers):** Rather than burying work behind a heavy framework build, I shipped a **zero-dependency static site** in a calm **Precision Ledger** aesthetic so reviewers load it instantly on desktop or mobile, inspect each project's architecture diagram inline, and jump straight to live code or decks. **Next:** enable GitHub Pages and add live demo badges as hosted endpoints come online.
 
 A zero-dependency static showcase website styled in a **Precision Ledger** daylight aesthetic, unifying six engineering and AI product-strategy repositories with tailored **inline SVG architecture diagrams**, filterable indexing, keyboard-accessible dossier modals, and crisp print export.
 
