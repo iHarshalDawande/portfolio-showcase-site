@@ -35,17 +35,13 @@
       <div class="container">
         <div class="hero-grid">
           <div class="hero-copy">
-            <p class="eyebrow">
-              <span class="status-dot" aria-hidden="true"></span>
-              Software Engineering &amp; AI Product Engineering
-            </p>
             <h1 id="hero-heading" class="hero-title">
               Systems built for reliability, verified by design.
             </h1>
             <p class="hero-lead">
-              A curated index of six engineering and product-strategy artifacts spanning
-              guardrailed AI operations agents, concurrency-safe backend systems, BCNF
-              database architecture, and unit-economics-backed product discovery.
+              Harshal Dawande — Software Engineering &amp; AI Product Engineering.
+              Six repositories spanning guardrailed AI operations agents, concurrency-safe
+              backend systems, BCNF database architecture, and unit-economics-backed product discovery.
             </p>
             <div class="hero-actions">
               <a class="btn btn-primary" href="#project-ledger">Browse 06 Projects</a>
@@ -87,10 +83,7 @@
     <section id="project-ledger" class="ledger-section" aria-labelledby="ledger-heading">
       <div class="container">
         <div class="ledger-header">
-          <div>
-            <p class="section-eyebrow">Project Index</p>
-            <h2 id="ledger-heading" class="section-title">Selected Work (00–05)</h2>
-          </div>
+          <h2 id="ledger-heading" class="section-title">Selected Work</h2>
           <p id="results-count" class="mono-label results-count" aria-live="polite">
             Showing 06 of 06 entries
           </p>
@@ -98,7 +91,7 @@
 
         <div class="filter-bar" role="tablist" aria-label="Filter projects by discipline" id="filter-bar"></div>
 
-        <div id="project-grid" class="project-grid" role="region" aria-label="Portfolio projects"></div>
+        <div id="project-grid" class="project-grid" role="region" aria-label="Portfolio projects" aria-live="polite"></div>
       </div>
     </section>
   </main>
@@ -153,7 +146,13 @@
             <h3 class="modal-heading">Architecture Diagram</h3>
             <span id="modal-diagram-caption" class="mono-label"></span>
           </div>
-          <div id="modal-diagram" class="diagram-frame" aria-live="polite"></div>
+          <div
+            id="modal-diagram"
+            class="diagram-frame"
+            role="region"
+            aria-label="Scrollable architecture diagram"
+            tabindex="0"
+          ></div>
         </div>
 
         <div class="modal-section">

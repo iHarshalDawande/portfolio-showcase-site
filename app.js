@@ -419,16 +419,19 @@
   function renderFilters() {
     if (!dom.filterBar) return;
     dom.filterBar.textContent = "";
-    categories.forEach((cat) => {
+    categories.forEach((cat, idx) => {
       const count =
         cat.id === "all"
           ? projects.length
           : projects.filter((p) => p.category === cat.id).length;
 
+      const isActive = cat.id === activeCategory;
       const btn = el("button", "filter-tab");
       btn.type = "button";
       btn.setAttribute("role", "tab");
-      btn.setAttribute("aria-selected", String(cat.id === activeCategory));
+      btn.setAttribute("aria-selected", String(isActive));
+      btn.setAttribute("aria-controls", "project-grid");
+      btn.setAttribute("tabindex", isActive ? "0" : "-1");
       btn.dataset.category = cat.id;
 
       btn.appendChild(el("span", "", cat.label));
@@ -438,6 +441,18 @@
         activeCategory = cat.id;
         renderFilters();
         renderProjects();
+      });
+
+      btn.addEventListener("keydown", (event) => {
+        if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+        event.preventDefault();
+        const delta = event.key === "ArrowRight" ? 1 : -1;
+        const nextIdx = (idx + delta + categories.length) % categories.length;
+        activeCategory = categories[nextIdx].id;
+        renderFilters();
+        renderProjects();
+        const nextBtn = dom.filterBar.querySelector('[data-category="' + activeCategory + '"]');
+        if (nextBtn) nextBtn.focus();
       });
 
       dom.filterBar.appendChild(btn);
@@ -566,6 +581,17 @@
     });
   }
 
+  function setBackgroundInert(isInert) {
+    const regions = document.querySelectorAll("header, main, footer");
+    regions.forEach((region) => {
+      if (isInert) {
+        region.setAttribute("inert", "");
+      } else {
+        region.removeAttribute("inert");
+      }
+    });
+  }
+
   function openModal(projectId, triggerEl) {
     const idx = projects.findIndex((p) => p.id === projectId);
     if (idx === -1) return;
@@ -576,6 +602,7 @@
     populateModal(projects[idx]);
     dom.modalBackdrop.hidden = false;
     document.body.classList.add("modal-open");
+    setBackgroundInert(true);
     dom.modalClose.focus();
   }
 
@@ -583,6 +610,7 @@
     if (dom.modalBackdrop.hidden) return;
     dom.modalBackdrop.hidden = true;
     document.body.classList.remove("modal-open");
+    setBackgroundInert(false);
     activeProjectIndex = -1;
     if (lastFocusedTrigger && typeof lastFocusedTrigger.focus === "function") {
       lastFocusedTrigger.focus();
@@ -665,12 +693,14 @@
 
     document.addEventListener("keydown", (event) => {
       if (dom.modalBackdrop.hidden) return;
+      const inScrollableDiagram =
+        dom.modalDiagram && dom.modalDiagram.contains(document.activeElement);
       if (event.key === "Escape") {
         event.preventDefault();
         closeModal();
-      } else if (event.key === "ArrowLeft") {
+      } else if (event.key === "ArrowLeft" && !inScrollableDiagram) {
         stepModal(-1);
-      } else if (event.key === "ArrowRight") {
+      } else if (event.key === "ArrowRight" && !inScrollableDiagram) {
         stepModal(1);
       } else {
         trapFocusInModal(event);

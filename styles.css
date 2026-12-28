@@ -4,25 +4,27 @@
    ========================================================================== */
 
 :root {
+  color-scheme: light;
+
   --bg-canvas: #f5f4f0;
   --bg-surface: #ffffff;
   --bg-subtle: #eeece6;
   --bg-code: #18181b;
 
   --border-hairline: #dfddd4;
-  --border-strong: #c9c6bb;
+  --border-strong: #c2bfb3;
 
   --ink-primary: #18181b;
-  --ink-secondary: #52525b;
-  --ink-muted: #71717a;
+  --ink-secondary: #48484f;
+  --ink-muted: #5c5c63;
 
-  --accent-emerald: #0f766e;
+  --accent-emerald: #0c615a;
   --accent-emerald-bg: #e6f4f2;
-  --accent-emerald-border: #b6ded9;
+  --accent-emerald-border: #a7d5cf;
 
-  --accent-amber: #b45309;
+  --accent-amber: #92400e;
   --accent-amber-bg: #fdf3e7;
-  --accent-amber-border: #edd1ad;
+  --accent-amber-border: #e6c397;
 
   --font-serif: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
   --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -32,10 +34,33 @@
   --radius-md: 6px;
   --radius-lg: 8px;
 
-  --shadow-card-hover: 0 8px 24px -12px rgba(24, 24, 27, 0.14);
   --shadow-modal: 0 24px 64px -16px rgba(24, 24, 27, 0.28);
 
   --container-max: 1160px;
+}
+
+/* Browser surfaces themed to the Precision Ledger palette */
+::selection {
+  background: var(--accent-emerald-bg);
+  color: var(--ink-primary);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-subtle);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ink-muted);
 }
 
 *,
@@ -269,14 +294,15 @@ button {
 }
 
 .hero-title {
-  margin: 0 0 16px;
+  margin: 0 0 18px;
   font-family: var(--font-serif);
-  font-size: clamp(2rem, 4vw, 3.05rem);
+  font-size: clamp(2.05rem, 4.1vw, 3.1rem);
   font-weight: 400;
-  line-height: 1.12;
-  letter-spacing: -0.02em;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
   color: var(--ink-primary);
-  max-width: 18ch;
+  max-width: 17ch;
 }
 
 .hero-lead {
@@ -522,11 +548,12 @@ button {
 }
 
 .section-title {
-  margin: 6px 0 0;
+  margin: 0;
   font-family: var(--font-serif);
-  font-size: clamp(1.55rem, 2.6vw, 2rem);
+  font-size: clamp(1.6rem, 2.7vw, 2.05rem);
   font-weight: 400;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
   color: var(--ink-primary);
 }
 
@@ -590,13 +617,12 @@ button {
   border: 1px solid var(--border-hairline);
   border-radius: var(--radius-md);
   padding: 22px;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+  transition: border-color 0.16s ease, background-color 0.16s ease;
 }
 
 .project-card:hover {
-  border-color: var(--border-strong);
-  box-shadow: var(--shadow-card-hover);
-  transform: translateY(-1px);
+  border-color: var(--ink-primary);
+  background: #fcfcfa;
 }
 
 .card-header {
@@ -653,6 +679,7 @@ button {
   font-size: 1.38rem;
   font-weight: 400;
   line-height: 1.22;
+  text-wrap: balance;
   color: var(--ink-primary);
 }
 
@@ -906,6 +933,7 @@ button {
   font-size: 1.75rem;
   font-weight: 400;
   line-height: 1.18;
+  text-wrap: balance;
   color: var(--ink-primary);
 }
 
