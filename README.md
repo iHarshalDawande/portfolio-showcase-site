@@ -1,16 +1,30 @@
-# Harshal Dawande — Portfolio Showcase Site
+<div align="center">
+
+# Harshal Dawande — Portfolio
+
+**A calm, zero-dependency Precision Ledger unifying six engineering and AI product-strategy repositories.**
 
 [![CI](https://github.com/iHarshalDawande/portfolio-showcase-site/actions/workflows/ci.yml/badge.svg)](https://github.com/iHarshalDawande/portfolio-showcase-site/actions/workflows/ci.yml)
-![License: MIT](https://img.shields.io/badge/License-MIT-117A4B?style=flat-square)
-![Last Commit](https://img.shields.io/github/last-commit/iHarshalDawande/portfolio-showcase-site?style=flat-square&color=1858D6)
-![JavaScript](https://img.shields.io/badge/JS-Zero%20External%20Deps-b45309?style=flat-square)
-![Projects](https://img.shields.io/badge/Portfolio-06%20Repositories-0f766e?style=flat-square)
+![License: MIT](https://img.shields.io/badge/License-MIT-0f766e?style=flat-square)
+![Last Commit](https://img.shields.io/github/last-commit/iHarshalDawande/portfolio-showcase-site?style=flat-square&color=1d4ed8)
+![Projects](https://img.shields.io/badge/Portfolio-06%20Repos-0f766e?style=flat-square)
+![Zero Deps](https://img.shields.io/badge/Deps-0-b45309?style=flat-square)
 
-> **In Plain English:** A fast, single-page front door that lets anyone browse all six of my engineering and AI product projects — with interactive diagrams, filters, and direct GitHub links.
+[Architecture Map](#portfolio-architecture-map) · [Structure](#project-structure) · [Deployment](#deployment)
 
-> **Why I Built This & Trade-offs (Hiring Managers):** Rather than burying work behind a heavy framework build, I shipped a **zero-dependency static site** in a calm **Precision Ledger** aesthetic so reviewers load it instantly on desktop or mobile, inspect each project's architecture diagram inline, and jump straight to live code or decks. **Next:** enable GitHub Pages and add live demo badges as hosted endpoints come online.
+</div>
 
-A zero-dependency static showcase website styled in a **Precision Ledger** daylight aesthetic, unifying six engineering and AI product-strategy repositories with tailored **inline SVG architecture diagrams**, filterable indexing, keyboard-accessible dossier modals, and crisp print export.
+<br/>
+
+<details>
+<summary><strong>Design rationale, trade-offs & what's next</strong></summary>
+
+<br/>
+
+- **Why this shape:** Heavy portfolio frameworks slow reviewers down. A zero-dependency static site renders immediately on desktop and mobile, embeds tailored inline SVG architecture diagrams inside each project dossier, and links straight to live repositories and interactive decks.
+- **What's next:** Enable GitHub Pages from `main` and surface live hosted demo badges as backend endpoints go online.
+
+</details>
 
 ---
 
@@ -111,3 +125,13 @@ node --check app.js
 ## Deployment
 
 Deploy directly on **GitHub Pages**, **Vercel**, or **Netlify** with **no build command** and output directory set to `.`.
+
+---
+
+<div align="center">
+  <a href="https://github.com/iHarshalDawande">
+    <img src="./assets/hrshl-mark.png" alt="hrshl." width="110" />
+  </a>
+  <br/>
+  <sub>Built by <a href="https://github.com/iHarshalDawande">Harshal Dawande</a> · <a href="https://github.com/iHarshalDawande/portfolio-showcase-site">Portfolio</a> · MIT License</sub>
+</div>
